@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cidades e towns · Conhecendo a Irlanda · IE Journey</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-pagina="conhecendo-irlanda" data-subpagina="cidades" data-raiz="../../">
+  <header class="topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Seções"></nav>
+
+  <main>
+    <section class="secao">
+      <p class="secao__sobretitulo">Conhecendo a Irlanda</p>
+      <div class="secao__cabecalho">
+        <h1>Cidades e towns</h1>
+      </div>
+      <nav class="submenu" id="submenu" aria-label="Subseções de Conhecendo a Irlanda"></nav>
+      <p class="descricao">População, destaques e setores mais importantes de cada cidade. A busca aceita nome, condado ou setor (ex.: farmacêutica, medtech).</p>
+
+      <div class="filtros">
+        <label>Buscar
+          <input type="search" id="busca-cidade" placeholder="Nome da cidade, condado ou setor (ex.: farmacêutica)">
+        </label>
+      </div>
+      <div id="cartoes-cidades" class="grade grade--3"></div>
+      <p id="cidades-vazio" class="vazio" hidden>Nenhuma cidade encontrada.</p>
+
+      <p class="nota">População dos condados: Censo 2022 (CSO). População das cidades: área urbana no Censo 2022, arredondada. As empresas citadas são exemplos e podem mudar com o tempo.</p>
+    </section>
+
+    <nav class="navegacao-paginas" id="navegacao-paginas" aria-label="Página anterior e próxima"></nav>
+  </main>
+
+  <footer class="rodape">
+    <p>Seu progresso fica salvo apenas neste navegador.</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/irlanda/dados.js"></script>
+  <script src="../../js/irlanda/paginas.js"></script>
+</body>
+</html>

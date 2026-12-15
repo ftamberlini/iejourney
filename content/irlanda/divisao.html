@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Divisão administrativa · Conhecendo a Irlanda · IE Journey</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-pagina="conhecendo-irlanda" data-subpagina="divisao" data-raiz="../../">
+  <header class="topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Seções"></nav>
+
+  <main>
+    <section class="secao">
+      <p class="secao__sobretitulo">Conhecendo a Irlanda</p>
+      <div class="secao__cabecalho">
+        <h1>Divisão administrativa</h1>
+      </div>
+      <nav class="submenu" id="submenu" aria-label="Subseções de Conhecendo a Irlanda"></nav>
+      <p class="descricao">Como o país se organiza em províncias, condados, conselhos locais e regiões, e quantas pessoas vivem em cada parte.</p>
+
+      <div class="grade grade--3">
+        <div class="cartao">
+          <h3>Províncias</h3>
+          <p>As 4 províncias históricas são <strong>Leinster</strong> (leste), <strong>Munster</strong> (sul), <strong>Connacht</strong> (oeste) e <strong>Ulster</strong> (norte). Hoje elas têm uso cultural e esportivo, sem função administrativa.</p>
+          <p class="nota">Ulster tem 9 condados: 3 estão na República (Cavan, Donegal e Monaghan) e 6 na Irlanda do Norte.</p>
+        </div>
+        <div class="cartao">
+          <h3>Condados e conselhos</h3>
+          <p>Os <strong>26 condados</strong> são a divisão mais conhecida. A administração local é feita por <strong>31 conselhos</strong> (local authorities): Dublin tem 4 conselhos, Cork e Galway têm um para a cidade e outro para o condado, e Limerick e Waterford têm conselhos unificados.</p>
+        </div>
+        <div class="cartao">
+          <h3>Regiões, cidades e towns</h3>
+          <p>Para estatísticas e planejamento, o país tem <strong>3 regiões</strong> (Northern &amp; Western, Eastern &amp; Midland e Southern) e <strong>8 sub-regiões</strong>. Nos assentamentos, há <strong>cidades</strong> (cities), <strong>towns</strong> e <strong>villages</strong>. A menor unidade territorial é o <strong>townland</strong>: são mais de 60 mil.</p>
+        </div>
+      </div>
+
+      <div class="cartao cartao--espacado">
+        <h3>Distritos postais de Dublin</h3>
+        <p>Dublin usa distritos numerados de D1 a D24, além do D6W. Em geral, os números <strong>ímpares</strong> ficam ao <strong>norte</strong> do rio Liffey e os <strong>pares</strong> ao <strong>sul</strong>. Os anúncios de aluguel costumam citar o distrito: D2 e D4, por exemplo, ficam perto do centro financeiro e das big techs (Silicon Docks).</p>
+      </div>
+
+      <h2 class="subtitulo-secao">População por província</h2>
+      <div class="cartao">
+        <div id="grafico-provincias" class="grafico-barras"></div>
+      </div>
+
+      <h2 class="subtitulo-secao">Condados (counties)</h2>
+      <div class="cartao">
+        <div class="filtros">
+          <label>Província
+            <select id="filtro-provincia">
+              <option value="">Todas</option>
+            </select>
+          </label>
+          <label>Ordenar por
+            <select id="ordem-condados">
+              <option value="populacao">População (maior primeiro)</option>
+              <option value="nome">Nome (A–Z)</option>
+            </select>
+          </label>
+        </div>
+        <div class="tabela-rolagem">
+          <table class="tabela">
+            <thead>
+              <tr><th>Condado</th><th>Província</th><th>Capital / sede</th><th class="num">População</th></tr>
+            </thead>
+            <tbody id="tabela-condados"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <p class="nota">População dos condados: Censo 2022 (CSO). População das cidades: área urbana no Censo 2022, arredondada. As empresas citadas são exemplos e podem mudar com o tempo.</p>
+    </section>
+
+    <nav class="navegacao-paginas" id="navegacao-paginas" aria-label="Página anterior e próxima"></nav>
+  </main>
+
+  <footer class="rodape">
+    <p>Seu progresso fica salvo apenas neste navegador.</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/irlanda/dados.js"></script>
+  <script src="../../js/irlanda/paginas.js"></script>
+</body>
+</html>

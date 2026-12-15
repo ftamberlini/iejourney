@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mapa · Conhecendo a Irlanda · IE Journey</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-pagina="conhecendo-irlanda" data-subpagina="mapa" data-raiz="../../">
+  <header class="topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Seções"></nav>
+
+  <main>
+    <section class="secao">
+      <p class="secao__sobretitulo">Conhecendo a Irlanda</p>
+      <div class="secao__cabecalho">
+        <h1>Mapa</h1>
+      </div>
+      <nav class="submenu" id="submenu" aria-label="Subseções de Conhecendo a Irlanda"></nav>
+      <p class="descricao">As principais cidades e towns do país. O tamanho de cada círculo acompanha a população. Clique numa cidade para ver os detalhes ou filtre por setor da economia.</p>
+
+      <div class="filtros">
+        <label>Setor da economia
+          <select id="filtro-setor-mapa">
+            <option value="">Todos os setores</option>
+          </select>
+        </label>
+      </div>
+      <p class="nota" id="mapa-contagem"></p>
+      <div id="mapa" class="mapa" role="region" aria-label="Mapa da Irlanda com as principais cidades"></div>
+      <p class="nota">Mapa: OpenStreetMap. Os círculos marcam o centro de cada cidade; nos cartões que juntam duas towns, o círculo fica na primeira.</p>
+    </section>
+
+    <nav class="navegacao-paginas" id="navegacao-paginas" aria-label="Página anterior e próxima"></nav>
+  </main>
+
+  <footer class="rodape">
+    <p>Seu progresso fica salvo apenas neste navegador.</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="../../js/irlanda/dados.js"></script>
+  <script src="../../js/irlanda/paginas.js"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equivalência Salarial · IE Journey</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-pagina="equivalencia-salarial" data-raiz="../">
+  <header class="topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Seções"></nav>
+
+  <main>
+    <section class="secao">
+      <div class="secao__cabecalho">
+        <h1>Equivalência Salarial</h1>
+      </div>
+      <p class="descricao">Quanto vale um salário mensal em reais por hora, por dia, por mês e por ano, em reais, dólares americanos e euros. Use a tabela para comparar ofertas e entender os valores anuais em euro, que é como as vagas costumam aparecer na Irlanda.</p>
+
+      <!-- ---------- Cotação ---------- -->
+      <div class="numeros numeros--cotacao">
+        <div class="numero"><strong id="valor-usd">—</strong><span>1 dólar americano (US$)</span></div>
+        <div class="numero"><strong id="valor-eur">—</strong><span>1 euro (€)</span></div>
+      </div>
+      <p class="nota"><span id="fonte-cotacao"></span> <button type="button" id="btn-atualizar-cotacao" class="botao-link">Atualizar cotação</button></p>
+
+      <!-- ---------- Parâmetros ---------- -->
+      <div class="cartao cartao--espacado">
+        <h3>Parâmetros do cálculo</h3>
+        <div class="filtros">
+          <label>Cotação do dólar (R$)
+            <input type="number" id="cotacao-usd" step="0.0001" min="0">
+          </label>
+          <label>Cotação do euro (R$)
+            <input type="number" id="cotacao-eur" step="0.0001" min="0">
+          </label>
+          <label>Horas de trabalho por semana
+            <input type="number" id="horas-semana" value="40" step="1" min="1" max="80">
+          </label>
+        </div>
+        <fieldset class="simulacao">
+          <legend>Simular um salário</legend>
+          <div class="filtros">
+            <label>Valor
+              <input type="number" id="salario-livre" placeholder="Ex.: 55000" step="any" min="0">
+            </label>
+            <label>Moeda
+              <select id="salario-moeda">
+                <option value="brl">Real (R$)</option>
+                <option value="usd">Dólar americano (US$)</option>
+                <option value="eur">Euro (€)</option>
+              </select>
+            </label>
+            <label>Período
+              <select id="salario-periodo">
+                <option value="hora">Por hora</option>
+                <option value="dia">Por dia (8 horas)</option>
+                <option value="mes" selected>Por mês</option>
+                <option value="ano">Por ano</option>
+              </select>
+            </label>
+          </div>
+          <p class="nota">O resultado aparece destacado no topo da tabela. Exemplo: para uma vaga na Irlanda de €55.000 por ano, digite 55000 e escolha Euro e Por ano.</p>
+        </fieldset>
+        <label class="opcao">
+          <input type="checkbox" id="incluir-13">
+          Incluir 13º salário e 1/3 de férias no valor anual (13,33 salários, como na CLT)
+        </label>
+        <p class="nota" id="resumo-calculo"></p>
+      </div>
+
+      <!-- ---------- Tabela ---------- -->
+      <h2 class="subtitulo-secao">Tabela de equivalência</h2>
+      <div class="base-calculo" id="base-calculo" aria-live="polite"></div>
+      <div class="cartao">
+        <div class="tabela-rolagem">
+          <table class="tabela tabela-salarios" id="tabela-equivalencia" data-visivel="hora">
+            <thead>
+              <tr>
+                <th rowspan="2" scope="col">Salário mensal</th>
+                <th colspan="3" scope="colgroup" class="inicio-grupo" data-grupo="hora">
+                  <button type="button" class="trocar-periodo" data-proximo="dia" aria-label="Por hora. Mostrar valores por dia">Por hora<span class="trocar-periodo__dica">Ver valores por dia</span></button>
+                </th>
+                <th colspan="3" scope="colgroup" class="inicio-grupo" data-grupo="dia">
+                  <button type="button" class="trocar-periodo" data-proximo="mes" aria-label="Por dia (8 h). Mostrar valores por mês">Por dia (8 h)<span class="trocar-periodo__dica">Ver valores por mês</span></button>
+                </th>
+                <th colspan="3" scope="colgroup" class="inicio-grupo" data-grupo="mes">
+                  <button type="button" class="trocar-periodo" data-proximo="ano" aria-label="Por mês. Mostrar valores por ano">Por mês<span class="trocar-periodo__dica">Ver valores por ano</span></button>
+                </th>
+                <th colspan="3" scope="colgroup" class="inicio-grupo" data-grupo="ano">
+                  <button type="button" class="trocar-periodo" data-proximo="hora" aria-label="Por ano. Mostrar valores por hora">Por ano<span class="trocar-periodo__dica">Ver valores por hora</span></button>
+                </th>
+              </tr>
+              <tr>
+                <th scope="col" class="num inicio-grupo" data-grupo="hora">R$</th><th scope="col" class="num" data-grupo="hora">US$</th><th scope="col" class="num" data-grupo="hora">€</th>
+                <th scope="col" class="num inicio-grupo" data-grupo="dia">R$</th><th scope="col" class="num" data-grupo="dia">US$</th><th scope="col" class="num" data-grupo="dia">€</th>
+                <th scope="col" class="num inicio-grupo" data-grupo="mes">R$</th><th scope="col" class="num" data-grupo="mes">US$</th><th scope="col" class="num" data-grupo="mes">€</th>
+                <th scope="col" class="num inicio-grupo" data-grupo="ano">R$</th><th scope="col" class="num" data-grupo="ano">US$</th><th scope="col" class="num" data-grupo="ano">€</th>
+              </tr>
+            </thead>
+            <tbody id="tabela-salario-livre"></tbody>
+            <tbody id="tabela-salarios"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ---------- Como ler ---------- -->
+      <div class="grade cartao--espacado">
+        <div class="cartao">
+          <h3>Como o cálculo é feito</h3>
+          <ul class="links">
+            <li><strong>Horas no mês:</strong> horas por semana × 52 semanas ÷ 12 meses. Com 40 horas semanais: 40 × 52 ÷ 12 = 173,33 horas, ou 21,67 dias de 8 horas.</li>
+            <li><strong>Horas no ano:</strong> horas por semana × 52 semanas. Com 40 horas semanais: 2.080 horas, ou 260 dias de 8 horas (5 dias por semana).</li>
+            <li><strong>Por hora:</strong> salário mensal ÷ horas no mês.</li>
+            <li><strong>Por dia:</strong> valor por hora × 8 horas.</li>
+            <li><strong>Por ano:</strong> salário mensal × 12 (equivale a valor por hora × horas no ano). Marcando a opção da CLT, o salário mensal é multiplicado por 13,33, somando o 13º e o 1/3 de férias, que não correspondem a horas extras trabalhadas.</li>
+            <li><strong>Outras moedas:</strong> valor em reais dividido pela cotação de venda do dólar ou do euro.</li>
+          </ul>
+        </div>
+        <div class="cartao">
+          <h3>Antes de comparar ofertas</h3>
+          <ul class="links">
+            <li>Esta tabela só converte moedas. Ela não considera o custo de vida, que em Dublin é bem maior que na maioria das cidades brasileiras.</li>
+            <li>Na Irlanda, os salários costumam ser anunciados como valor <strong>bruto anual</strong> (ex.: €55.000 per annum), sem 13º.</li>
+            <li>Impostos e descontos são diferentes nos dois países. Para estimar o salário líquido na Irlanda, consulte o <a href="https://www.citizensinformation.ie/en/money-and-tax/tax/income-tax/how-your-tax-is-calculated/" target="_blank" rel="noopener">Citizens Information</a>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <nav class="navegacao-paginas" id="navegacao-paginas" aria-label="Página anterior e próxima"></nav>
+  </main>
+
+  <footer class="rodape">
+    <p>Seu progresso fica salvo apenas neste navegador.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/equivalencia-salarial.js"></script>
+</body>
+</html>

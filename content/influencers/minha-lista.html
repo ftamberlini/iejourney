@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minha lista · Influencers · IE Journey</title>
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-pagina="influencers" data-subpagina="minha-lista" data-raiz="../../">
+  <header class="topo" id="topo"></header>
+  <nav class="menu" id="menu" aria-label="Seções"></nav>
+
+  <main>
+    <section class="secao">
+      <p class="secao__sobretitulo">Influencers</p>
+      <div class="secao__cabecalho">
+        <h1 class="titulo-rede">Minha lista</h1>
+      </div>
+      <nav class="submenu" id="submenu" aria-label="Subseções de Influencers"></nav>
+      <p class="descricao">Adicione outros criadores que você acompanha, em qualquer rede. A lista fica salva no seu navegador.</p>
+
+      <div class="grade">
+        <div class="cartao">
+          <h3>Minha lista</h3>
+          <form id="form-influencer" class="formulario">
+            <input type="text" id="inf-nome" placeholder="Nome ou @perfil" required>
+            <select id="inf-plataforma">
+              <option>YouTube</option>
+              <option>Instagram</option>
+              <option>TikTok</option>
+              <option>LinkedIn</option>
+              <option>Blog/Site</option>
+              <option>Podcast</option>
+            </select>
+            <input type="url" id="inf-link" placeholder="https://… (opcional)">
+            <input type="text" id="inf-tema" placeholder="Tema (ex.: TI, custo de vida, vistos)">
+            <button type="submit">Adicionar</button>
+          </form>
+          <ul id="lista-influencers" class="lista-influencers"></ul>
+          <p id="influencers-vazio" class="vazio">Nenhum criador adicionado ainda.</p>
+        </div>
+
+        <div class="cartao">
+          <h3>Outras fontes</h3>
+          <ul class="links">
+            <li><a href="https://www.youtube.com/results?search_query=morar+na+irlanda" target="_blank" rel="noopener">YouTube: "morar na Irlanda"</a></li>
+            <li><a href="https://www.youtube.com/results?search_query=trabalhar+com+TI+na+Irlanda" target="_blank" rel="noopener">YouTube: "trabalhar com TI na Irlanda"</a></li>
+            <li><a href="https://www.instagram.com/explore/tags/intercambioirlanda/" target="_blank" rel="noopener">Instagram: #intercambioirlanda</a></li>
+            <li><a href="https://www.tiktok.com/search?q=morar%20na%20irlanda" target="_blank" rel="noopener">TikTok: "morar na Irlanda"</a></li>
+            <li><a href="https://www.linkedin.com/search/results/content/?keywords=software%20engineer%20Ireland%20brasileiro" target="_blank" rel="noopener">LinkedIn: devs brasileiros na Irlanda</a></li>
+            <li><a href="https://www.edublin.com.br" target="_blank" rel="noopener">E-Dublin</a> — portal brasileiro sobre a Irlanda</li>
+          </ul>
+          <div class="dica">
+            <strong>Dica:</strong> prefira criadores que mostram datas e fontes oficiais. Regras de visto e custos mudam com frequência, então confirme sempre em <a href="https://www.irishimmigration.ie" target="_blank" rel="noopener">irishimmigration.ie</a>.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav class="navegacao-paginas" id="navegacao-paginas" aria-label="Página anterior e próxima"></nav>
+  </main>
+
+  <footer class="rodape">
+    <p>Seu progresso fica salvo apenas neste navegador.</p>
+  </footer>
+
+  <script src="../../js/main.js"></script>
+  <script src="../../js/influencers/lista-pessoal.js"></script>
+</body>
+</html>
